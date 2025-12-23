@@ -111,7 +111,7 @@ public class MainActivity extends AppCompatActivity {
                 double Face_value,r,vol1,vol2,vol3,vol4, Knock_in_Barrier,dummy,
                         ran1,ran2,ran3,ran4,ran5,ran6,ran7,e1,e2,e3,e4,ran8,wb1,wb2,wb3,wb4,
                         corr12,corr13,corr23,corr14,corr24,corr34;
-                double dt = 1.0 / 360.0;
+                double dt = 1.0 / 365.0;
                 double sum = 0.0,risk=0, diff_check_day_double[]=new double[len];
                 double[] coupon_rate = new double[len];
                 double[] strike_price = new double[len];
@@ -226,7 +226,7 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-                for (int i=0; i<len; i++) {ddt[i]=diff_check_dayInt[i]/360.0;
+                for (int i=0; i<len; i++) {ddt[i]=diff_check_dayInt[i]/365.0;
                     coef11[i]=(r-0.5*Math.pow(vol1,2))*ddt[i];
                     coef12[i]=vol1*Math.sqrt(ddt[i]);
                     coef21[i]=(r-0.5*Math.pow(vol2,2))*ddt[i];
@@ -322,7 +322,7 @@ public class MainActivity extends AppCompatActivity {
                         {tot_payoff[k]=tot_payoff[k]+payoff[k];}}
                     for (int i=0; i<len; i++){
                         tot_payoff[i]=tot_payoff[i]/M;
-                        disc_payoff[i]=tot_payoff[i]*Math.exp(-r*check_day[i]/360.0);
+                        disc_payoff[i]=tot_payoff[i]*Math.exp(-r*check_day[i]/365.0);
                         sum+=disc_payoff[i];}
                     long end=System.currentTimeMillis();
                     sumk[kk]=Math.round(sum*100.0)/100.0;
