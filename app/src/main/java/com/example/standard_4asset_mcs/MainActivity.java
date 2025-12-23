@@ -388,12 +388,12 @@ public class MainActivity extends AppCompatActivity {
                 deltaSet.setColor(Color.RED);
                 deltaSet.setLineWidth(2f);
 
-// 3. LineData에 두 세트 추가
+
                 LineData lineData = new LineData();
                 lineData.addDataSet(gammaSet);
                 lineData.addDataSet(deltaSet);
 
-// 4. 차트에 적용
+
                 chart.setData(lineData);
                 chart.invalidate();
                 chart.post(() -> {
